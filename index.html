@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>동국대학교 WISE캠퍼스</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-orange: #f06a00;
+            --dark-orange: #d95e00;
+            --dark-bg: #333333;
+            --text-dark: #222222;
+            --text-gray: #666666;
+            --border-color: #e5e5e5;
+            --mega-menu-left-bg: #fff6ef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--primary-orange);
+            color: white;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            height: 45px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .top-bar-left,
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .top-bar-left-dark {
+            background-color: var(--dark-bg);
+            display: flex;
+            height: 100%;
+        }
+
+        .top-bar-item {
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            cursor: pointer;
+            position: relative;
+            border-right: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .top-bar-left-dark .top-bar-item {
+            color: #aaa;
+        }
+
+        .top-bar-left-dark .top-bar-item.active {
+            color: white;
+        }
+
+        .portal-item {
+            background-color: var(--dark-orange);
+            font-weight: 500;
+        }
+
+        .portal-icon {
+            margin-left: 8px;
+            font-size: 10px;
+        }
+
+        /* Portal Dropdown Menu */
+        .portal-dropdown {
+            position: absolute;
+            top: 45px;
+            left: 0;
+            background-color: white;
+            color: var(--text-dark);
+            width: 100%;
+            min-width: 140px;
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+            border-top: none;
+        }
+
+        .portal-dropdown li {
+            padding: 12px 20px;
+            text-align: center;
+            font-weight: 400;
+            color: #444;
+        }
+
+        .portal-dropdown li:hover {
+            background-color: #f9f9f9;
+            color: var(--primary-orange);
+        }
+
+        /* Top Bar Right Items */
+        .top-bar-right .top-bar-item {
+            border-right: none;
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .top-bar-right .login,
+        .top-bar-right .lang {
+            background-color: rgba(0, 0, 0, 0.08);
+            font-weight: 500;
+        }
+
+        /* Main Header */
+        .main-header {
+            background-color: white;
+            display: flex;
+            align-items: center;
+            height: 100px;
+            padding: 0 50px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            z-index: 90;
+        }
+
+        .logo {
+            margin-right: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #555;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-subtitle {
+            font-size: 12px;
+            font-weight: 400;
+            color: #777;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+
+        .main-nav {
+            display: flex;
+            height: 100%;
+            flex: 1;
+            justify-content: space-between;
+            max-width: 900px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text-dark);
+            height: 100%;
+            cursor: pointer;
+            position: relative;
+            padding: 0 10px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: var(--primary-orange);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            /* Align with border */
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--primary-orange);
+        }
+
+        /* Mega Menu Dropdown */
+        .mega-menu {
+            position: absolute;
+            top: 100px;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            min-height: 380px;
+            border-top: 1px solid var(--border-color);
+            z-index: 80;
+        }
+
+        .mega-menu-left {
+            width: 350px;
+            background-color: var(--mega-menu-left-bg);
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative Background elements for left menu */
+        .mega-menu-left::before {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 180px;
+            height: 180px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 20 Q60 30 80 40 Q60 50 50 80 Q40 50 20 40 Q40 30 50 20" fill="none" stroke="%23fad5b8" stroke-width="1.5"/></svg>') no-repeat center center;
+            background-size: contain;
+        }
+
+        .mega-menu-left::after {
+            content: '';
+            position: absolute;
+            bottom: 40px;
+            right: 60px;
+            width: 60px;
+            height: 80px;
+            border: 1px solid #fad5b8;
+            opacity: 0.6;
+        }
+
+        .mega-menu-left h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+            line-height: 1.3;
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mega-menu-left p {
+            font-size: 16px;
+            color: #666;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mega-menu-content {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            gap: 80px;
+            max-width: 900px;
+            /* Align with nav items ideally */
+        }
+
+        .menu-column {
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .menu-column h3 {
+            font-size: 17px;
+            color: #222;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .menu-column ul li {
+            margin-bottom: 14px;
+        }
+
+        .menu-column ul li a {
+            font-size: 15px;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            font-weight: 400;
+        }
+
+        .menu-column ul li a:hover {
+            color: var(--primary-orange);
+            font-weight: 500;
+        }
+
+        .external-icon {
+            font-size: 11px;
+            margin-left: 6px;
+            color: #aaa;
+            margin-bottom: 2px;
+        }
+
+        /* Banner Background placeholder */
+        .banner-bg {
+            height: 600px;
+            background-image: url('https://images.unsplash.com/photo-1522383225653-ed111181a951?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            position: relative;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), transparent);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <div class="top-bar-left-dark">
+                <div class="top-bar-item active">캠퍼스</div>
+                <div class="top-bar-item">의료원</div>
+            </div>
+            <div class="top-bar-item portal-item">
+                PORTAL <i class="fas fa-chevron-right portal-icon"></i>
+
+                <!-- Portal Dropdown (Visible as per image) -->
+                <ul class="portal-dropdown">
+                    <li>PORTAL</li>
+                    <li>nDRIMS</li>
+                    <li>E-CLASS</li>
+                    <li>구글메일</li>
+                    <li>Wisian-road</li>
+                    <li>불교동아리</li>
+                </ul>
+            </div>
+        </div>
+        <div class="top-bar-right">
+            <div class="top-bar-item">재학생</div>
+            <div class="top-bar-item">교직원</div>
+            <div class="top-bar-item">졸업생</div>
+            <div class="top-bar-item">예비동국인</div>
+            <div class="top-bar-item login"><i class="fas fa-lock" style="margin-right: 6px;"></i> 로그인</div>
+            <div class="top-bar-item lang"><i class="fas fa-globe" style="margin-right: 6px;"></i> KOR</div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <div class="main-header">
+        <div class="logo">
+            <div class="logo-title">dongguk</div>
+            <div class="logo-subtitle">UNIVERSITY</div>
+        </div>
+
+        <div class="main-nav">
+            <div class="nav-item">대학안내</div>
+            <div class="nav-item">입학안내</div>
+            <div class="nav-item active">대학/대학원</div>
+            <div class="nav-item">취업</div>
+            <div class="nav-item">학사/장학</div>
+            <div class="nav-item">생활</div>
+            <div class="nav-item">국제·교류</div>
+            <div class="nav-item">연구·산학</div>
+            <div class="nav-item">커뮤니티</div>
+        </div>
+
+        <!-- Mega Menu (Visible under 대학/대학원 as per image) -->
+        <div class="mega-menu">
+            <div class="mega-menu-left">
+                <h2>동국대학교<br>WISE캠퍼스</h2>
+                <p>Dongguk University</p>
+            </div>
+            <div class="mega-menu-content">
+                <div class="menu-column">
+                    <h3>대학</h3>
+                    <ul>
+                        <li><a href="#">대학(2026학년도)</a></li>
+                        <li><a href="#">대학(2025학년도)</a></li>
+                        <li><a href="#">대학(2023학년도~)</a></li>
+                        <li><a href="#">대학(2022학년도)</a></li>
+                        <li><a href="#">대학(2021학년도)</a></li>
+                    </ul>
+                </div>
+                <div class="menu-column">
+                    <h3>대학원</h3>
+                    <ul>
+                        <li><a href="#">일반대학원 <i class="fas fa-external-link-alt external-icon"></i></a></li>
+                        <li><a href="#">의학전문대학원 <i class="fas fa-external-link-alt external-icon"></i></a></li>
+                        <li><a href="#">교육대학원 <i class="fas fa-external-link-alt external-icon"></i></a></li>
+                        <li><a href="#">불교문화대학원 <i class="fas fa-external-link-alt external-icon"></i></a></li>
+                        <li><a href="#">사회과학대학원 <i class="fas fa-external-link-alt external-icon"></i></a></li>
+                        <li><a href="#">경영대학원 <i class="fas fa-external-link-alt external-icon"></i></a></li>
+                    </ul>
+                </div>
+                <div class="menu-column">
+                    <h3>교육기관</h3>
+                    <ul>
+                        <li><a href="#">평생교육원 <i class="fas fa-external-link-alt external-icon"></i></a></li>
+                        <li><a href="#">생태교육원 <i class="fas fa-external-link-alt external-icon"></i></a></li>
+                        <li><a href="#">오픈캠퍼스 <i class="fas fa-external-link-alt external-icon"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Banner Image -->
+    <div class="banner-bg">
+        <div class="banner-overlay"></div>
+    </div>
+
+</body>
+
+</html>
